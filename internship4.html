@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Game Application</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#1e293b;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    background:white;
+    width:100%;
+    max-width:600px;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+#question-number{
+    font-weight:bold;
+    margin-bottom:15px;
+    color:#555;
+}
+
+#question{
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+.option{
+    display:block;
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+    cursor:pointer;
+    background:white;
+    text-align:left;
+    transition:0.3s;
+}
+
+.option:hover{
+    background:#e2e8f0;
+}
+
+.selected{
+    background:#93c5fd;
+}
+
+#next-btn,
+#restart-btn{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+#next-btn:hover,
+#restart-btn:hover{
+    background:#1d4ed8;
+}
+
+#result{
+    text-align:center;
+    display:none;
+}
+
+#result h2{
+    margin-bottom:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Quiz Game</h1>
+
+    <div id="quiz-box">
+
+        <div id="question-number"></div>
+
+        <div id="question"></div>
+
+        <div id="options"></div>
+
+        <button id="next-btn">Next Question</button>
+
+    </div>
+
+    <div id="result">
+
+        <h2>Quiz Completed!</h2>
+
+        <p id="score"></p>
+
+        <button id="restart-btn">Restart Quiz</button>
+
+    </div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+question:"What does HTML stand for?",
+options:[
+"Hyper Text Markup Language",
+"High Text Machine Language",
+"Home Tool Markup Language",
+"Hyper Transfer Markup Language"
+],
+answer:"Hyper Text Markup Language"
+},
+
+{
+question:"Which language is used for styling web pages?",
+options:[
+"Java",
+"Python",
+"CSS",
+"SQL"
+],
+answer:"CSS"
+},
+
+{
+question:"Which language adds interactivity to websites?",
+options:[
+"HTML",
+"CSS",
+"JavaScript",
+"C++"
+],
+answer:"JavaScript"
+},
+
+{
+question:"Which symbol is used for comments in JavaScript?",
+options:[
+"//",
+"##",
+"**",
+"<!-- -->"
+],
+answer:"//"
+},
+
+{
+question:"Which company developed JavaScript?",
+options:[
+"Microsoft",
+"Netscape",
+"Google",
+"Apple"
+],
+answer:"Netscape"
+}
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+let selectedAnswer = "";
+
+const questionElement =
+document.getElementById("question");
+
+const optionsElement =
+document.getElementById("options");
+
+const questionNumber =
+document.getElementById("question-number");
+
+const nextButton =
+document.getElementById("next-btn");
+
+function loadQuestion(){
+
+let q = questions[currentQuestion];
+
+questionNumber.innerText =
+`Question ${currentQuestion + 1} of ${questions.length}`;
+
+questionElement.innerText = q.question;
+
+optionsElement.innerHTML = "";
+
+q.options.forEach(option => {
+
+const button = document.createElement("button");
+
+button.innerText = option;
+
+button.classList.add("option");
+
+button.onclick = () => {
+
+document
+.querySelectorAll(".option")
+.forEach(btn => btn.classList.remove("selected"));
+
+button.classList.add("selected");
+
+selectedAnswer = option;
+};
+
+optionsElement.appendChild(button);
+
+});
+}
+
+nextButton.addEventListener("click", () => {
+
+if(selectedAnswer === ""){
+alert("Please select an answer!");
+return;
+}
+
+if(selectedAnswer === questions[currentQuestion].answer){
+score++;
+}
+
+currentQuestion++;
+selectedAnswer = "";
+
+if(currentQuestion < questions.length){
+
+loadQuestion();
+
+}else{
+
+document.getElementById("quiz-box").style.display="none";
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("score").innerText =
+`Your Score: ${score} / ${questions.length}`;
+}
+});
+
+document
+.getElementById("restart-btn")
+.addEventListener("click", () => {
+
+currentQuestion = 0;
+score = 0;
+selectedAnswer = "";
+
+document.getElementById("quiz-box").style.display="block";
+document.getElementById("result").style.display="none";
+
+loadQuestion();
+});
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
